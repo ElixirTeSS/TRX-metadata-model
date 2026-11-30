@@ -1,11 +1,11 @@
-Dublin Core,Can filter at TeSS exchange,Filter comment,TeSS Material property,TeSS Event property,Property comment,DC ingestion comment,EOSC Training Property 2024,EOSC comment,Minimum metadata model 2026 Material,Minimum metadata model 2026 Event,MMM 2026 Expected Schemaorg Type,MMM 2026 Cardinality,MMM 2026 Values / CV,MMM 2026 Material Required,MMM 2026 Event Required,Bioschemas property in TrainingMaterial,Bioschemas property in CourseInstance,Bioschemas serialised by TeSS,Bioschemas subproperties,Bioschemas notes,DReSA Material property,DReSA Event property,DReSA comment,SciLifeLab Material property,SciLifeLab Event property,SciLifeLab comment,RDA Learning Resource Minimum 2021,RDA Description
+Dublin Core,Can filter at TeSS exchange,Filter comment,TeSS Material property,TeSS Event property,Property comment,DC ingestion comment,EOSC Training Property 2024,EOSC comment,TRX Material property,TRX Event property,TRX Expected Schemaorg Type,TRX Cardinality,TRX Values / CV,TRX Material Required,TRX Event Required,Bioschemas property in TrainingMaterial,Bioschemas property in CourseInstance,Bioschemas serialised by TeSS,Bioschemas subproperties,Bioschemas notes,DReSA Material property,DReSA Event property,DReSA comment,SciLifeLab Material property,SciLifeLab Event property,SciLifeLab comment,RDA Learning Resource Minimum 2021,RDA Description
 dc:type,matches,,Resource type(s),Event Type,,"if include http://purl.org/dc/dcmitype/Event
 then TeSS Event else TeSS Material",Learning Resource Type,,Learning Resource Type,Event type [or Course Mode],Text,ONE,,Required,Required,learningResourceType,type,yes MATERIALS,,"EVENTS: ""Course"" and ""CourseInstance""s will automatically be given the ""Workshops and courses"" type.",Resource type(s),Event Type,"MAT: 24 options. 
 EVE: 6 options",,,,Learning Resource Type,The predominant type or kind that characterizes the learning resource.
 dc:title,matches,,Title,Title,,,Title,,Title,Title,Text,ONE,,Required,Required,name,name,yes,,,Title,Title,,Title,Title,,Title,The human readable name of the resource.
 dc:identifier,"matches, prefix",,URL,URL,,if http(s),URL to Resource,,URL to Resource,URL to Course,URL,ONE,,Required,Required,url,url,yes,,,URL,URL,,URL to OER,URL to OER,,URL to Resource,"URL that resolves to the learning resource or to a ""landing page"" for the resource that contains important contextual information including the direct resolvable link to the resource, if applicable."
 dc:description,"matches, contains",,Description,Description,,convert text,Abstract/Description,,Abstract/Description,Abstract/Description,Text,ONE,,Required,Required,description,description,yes,,,Description,Description,,Description/abstract,Description/abstract,,Abstract / Description,A brief synopsis about or description of the learning resource.
-dc:publisher,,,Contact,Contact,,,,,,,,,,,, -,contact,no,"name, email","EVENTS: Turned into ""name - email""",Contact,Contact,,,,,,
+dc:publisher,,,Contact,Contact,,,,,,,,,,,, -,contact,no,"name, email","EVENTS: Turned into ""name - email""",Contact,Contact,,Author contact details,,,,
 dc:creator,,Should add,Authors,Organizer,Should extend (roles),,Author(s),,Author(s),Organizer [or Instructor(s)],"Person
 Organization",MANY,"Person: Name, URL (ORCID if exists).
 Organization: Name, URL (ROR if exists)",Recommended,Recommended,author,organizer,yes,name [name. url for EVENTS],"EVENTS: Turned into ""name (url)""",Authors,Organizer,,Authors,,,Author(s),Name of entity(ies) authoring the resource.
@@ -14,10 +14,10 @@ Text
 URL",ONE,Free text keywords are delimited by commas.,Required,Required,keywords,keywords,yes,name (or direct),"If it has a single value, will attempt to split on commas",Keywords,Keywords,,Keywords,Keywords,,Keywords,Keywords or tags used to describe the resource.
 dc:date,,,Date created,Start,,earliest date found,,,Date Created,Start Date,"Date
 DateTime",ONE,ISO 8601,,Recommended,dateCreated,startDate,yes,,,Date created,Start,,Date created,,,,
-dc:date,,Could add,Date modified,End,,lastest date found,Version Date,,Date Modified,End Date,"Date
+dc:date,,Could add,Date modified,End,,latest date found,Version Date,,Date Modified,End Date,"Date
 DateTime","Material: ONE
 Event: MANY",ISO 8601,,Recommended,dateModified,endDate,yes,,,Date modified,End,,Date modified,,,Version Date,Version date for the most recently published or broadcast resource.
-dc:contributor,,Should add (with Author),Contributors,Contributors,Should extend (roles),,,,Contributor(s)* [see Author(s)],Contrutor(s),"Person
+dc:contributor,,Should add (with Author),Contributors,Contributors,Should extend (roles),,,,Contributor(s)* [see Author(s)],Contributor(s),"Person
 Organization",MANY,"Person: Name, URL (ORCID if exists).
 Organization: Name, URL (ROR if exists)",Recommended,Recommended,contributor,,yes MATERIALS,name,,Contributors,,,Contributors,,,,
 dc:rights,matches,,Licence,,Should add to Event,,License,,License,,"CreativeWork
@@ -40,7 +40,7 @@ PROPOSED: ""offers"": {""@type"": ""Offer"", ""price"": ""50"", ""priceCurrency"
 dc:language,,Must extend,inLanguage,inLanguage,Must add to Material,,Primary Language,,Primary Language,Primary Language,"Language
 Text",MANY,IETF BCP 47,Recommended,Recommended,,,,,"EVENTS: missing inLanguage from serialize
 PROPOSED MATERIALS: inLanguage",,,,Language,Language,,Primary language,Language in which the resource was originally published or made available.
-dc:subject,,Must add,Scientific Topics,Scientific Topics,"Must address (CV, lookup)",,,,Scientific Topic(s) / Field(s) of Research,Scientific Topic(s) / Field(s) of Research,Text,MANY,"Varies by instance, eg EDAM (ELIXIR), PaNET (PaNOSC).",,,about,about,yes,name (or direct - see notes),"Takes the ""name"" property if it is on a ""DefinedTerm"". Takes the value from ""about"" if its a URI starting with ""http://edamontology.org""",Fields of Research,Fields of Research,Refer to ANZSRC,,Topic(s),"Tags like DDLS, PM",,
+dc:subject,,Must add,Scientific Topics,Scientific Topics,"Must address (CV, lookup)",,,,Scientific Topic(s) / Field(s) of Research,Scientific Topic(s) / Field(s) of Research,Text,MANY,"Varies by instance, eg EDAM (ELIXIR), PaNET (PaNOSC).",,,about,about,yes,name (or direct - see notes),"Takes the ""name"" property if it is on a ""DefinedTerm"". Takes the value from ""about"" if it is a URI starting with ""http://edamontology.org""",Fields of Research,Fields of Research,Refer to ANZSRC,,Topic(s),"Tags like DDLS, PM",,
 ,,,Status,,,,,,,,,,,,,creativeWorkStatus,,yes MATERIALS,,,Status,,,Status,,,,
 ,,,Version,,,,,,,,,,,,,version,,yes MATERIALS,,,Version,,,Version,,,,
 ?,,Should add,Content Provider,Content Provider,Must extend (ROR),,,,Content Provider,Content Provider,Organization,ONE,"Organization: Name, URL (ROR if exists)",Recommended,Recommended, -, -,yes,,The content provider is set automatically by TeSS,Content Provider,,,Content Provider,Content Provider,,,
@@ -49,7 +49,7 @@ dc:subject,,Must add,Scientific Topics,Scientific Topics,"Must address (CV, look
 ,,,Nodes,Nodes,,,,,,,,,,,,provider,provider,yes,name,"Only if the provider is an ""Organization""",,,,,,,,
 ,,,Events,,,,,,,,,,,,, -,,no,,,Events,,,Events,,,,
 ,,,Operations,Operations,,,,,,,,,,,, - , - ,no,,,,,,,,,,
-?,,Should add (external tool),External resources,External resources,,,,,External Resources,External Resources,Thing,MANY,"Thing: Name, URL",Recommended,Recommended,mentions,mentions,yes,"name, url","EVENTS: Only available on ""Course""",External resources,,,,Associatted resources,,,
+?,,Should add (external tool),External resources,External resources,,,,,External Resources,External Resources,Thing,MANY,"Thing: Name, URL",Recommended,Recommended,mentions,mentions,yes,"name, url","EVENTS: Only available on ""Course""",External resources,,,,Associated resources,,,
 ,matches,,,Timezone,,,,,,Timezone,Text,ONE,IANA,,Recommended,, - ,no,,,,Timezone,,,,,,
 ,,,,Duration,,,,,,,,,,,,,duration,no,,,,,,,Duration,,,
 ,,,,Venue,,,,,,Location [Venue],Text ,ONE,(name and optional street address),,Recommended,,location,yes EVENTS,"Direct, or name + streetAddress","Will appear as ""name, streetAddress"" if both are provided",,Venue,,,Venue,,,
@@ -85,7 +85,6 @@ URL",MANY,"Text or URL, see examples here or https://zenodo.org/records/166378#.
 ,,,,,,,,,,,,,,,,,,,,,Syllabus,,,,,,,
 ?,,,,Eligibility,Must add to support DReSA,,,,,Eligibility,Text,MANY,At least one of: Open to all; Host institutions; Expression of interest; By invitation,,,,,,,,,Eligibility,"Text, semicolon separated: Open to all; Host institutions; Expression of interest; By invitation",,,,,
 ,,,,,,,,,,,,,,,,,,,,,,Tech requirements,,,,,,
-,,,,,,,,,,,,,,,,,author,,,,,,,Author contact details,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,Application deadline,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,SciLifeLab affiliation,,,,
 ,,,,,,,,,,,,,,,,,timeRequired,,,,,,,,Structure and duration,,,

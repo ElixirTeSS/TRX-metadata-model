@@ -58,13 +58,13 @@ Most of the optional properties are omitted in the minimum model for clarity. Th
 
 | Column | Description |
 |:---------|:------------|
-|Minimum metadata model 2026 Material | Name of property in Material |
-|Minimum metadata model 2026 Event | Name of property in Event |
-|MMM 2026 Expected Schemaorg Type | What Schema.org type(s) are expected |
-|MMM 2026 Cardinality | Could there be ONE or MANY values |
-|MMM 2026 Values / CV | What controlled vocabulary or values should be used |
-|MMM 2026 Material Required | Is this property required or recommended for Materials |
-|MMM 2026 Event Required | Is this property required or recommended for Events |
+|TRX Material Property | Name of property in Material |
+|TRX Event Property | Name of property in Event |
+|TRX Expected Schemaorg Type | What Schema.org type(s) are expected |
+|TRX Cardinality | Could there be ONE or MANY values |
+|TRX Values / CV | What controlled vocabulary or values should be used |
+|TRX Material Required | Is this property required or recommended for Materials |
+|TRX Event Required | Is this property required or recommended for Events |
 |RDA Description | Property description from RDA metadata model |
 |TeSS Description |  Property description from the TeSS Platform  |
 |Example 1 (Material) | Populated real example of a Material |
@@ -95,16 +95,16 @@ The columns in the full model are grouped as follows:
 | EOSC Training Property 2024 | Corresponding property name from the EOSC Training Resource Profile (2024) used for crosswalk mapping. |
 | EOSC comment | Notes on interpretation, scope, or special considerations for EOSC profile alignment. |
 
-### TeSSHub Minimum metadata model
+### Minimum metadata model for Training Registry eXchange
 | Column | Description |
 |:-------|:------------|
-| Minimum metadata model 2026 Material | Property name defined in the TeSSHub 2026 minimum model for Materials. |
-| Minimum metadata model 2026 Event | Property name defined in the TeSSHub 2026 minimum model for Events. |
-| MMM 2026 Expected Schemaorg Type | Expected Schema.org type(s) for values mapped to this property. |
-| MMM 2026 Cardinality | Expected number of values allowed (for example, one or many). |
-| MMM 2026 Values / CV | Expected value format or controlled vocabulary for this property. |
-| MMM 2026 Material Required | Requirement level for Materials (for example required, recommended, optional). |
-| MMM 2026 Event Required | Requirement level for Events (for example required, recommended, optional). |
+| TRX Material Property | Property name defined in the Minimum metadata model for Training Registry eXchange. |
+| TRX Event Property | Property name defined in the Minimum metadata model for Training Registry eXchange. |
+| TRX Expected Schemaorg Type | Expected Schema.org type(s) for values mapped to this property. |
+| TRX Cardinality | Expected number of values allowed (for example, one or many). |
+| TRX Values / CV | Expected value format or controlled vocabulary for this property. |
+| TRX Material Required | Requirement level for Materials (for example required, recommended, optional). |
+| TRX Event Required | Requirement level for Events (for example required, recommended, optional). |
 
 ### Bioschemas serialization 
 | Column | Description |
