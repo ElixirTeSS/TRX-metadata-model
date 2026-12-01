@@ -5,7 +5,7 @@ EVE: 6 options",,,,Learning Resource Type,The predominant type or kind that char
 dc:title,matches,,Title,Title,,,Title,,Title,Title,Text,ONE,,Required,Required,name,name,yes,,,Title,Title,,Title,Title,,Title,The human readable name of the resource.
 dc:identifier,"matches, prefix",,URL,URL,,if http(s),URL to Resource,,URL to Resource,URL to Course,URL,ONE,,Required,Required,url,url,yes,,,URL,URL,,URL to OER,URL to OER,,URL to Resource,"URL that resolves to the learning resource or to a ""landing page"" for the resource that contains important contextual information including the direct resolvable link to the resource, if applicable."
 dc:description,"matches, contains",,Description,Description,,convert text,Abstract/Description,,Abstract/Description,Abstract/Description,Text,ONE,,Required,Required,description,description,yes,,,Description,Description,,Description/abstract,Description/abstract,,Abstract / Description,A brief synopsis about or description of the learning resource.
-dc:publisher,,,Contact,Contact,,,,,,,,,,,, -,contact,no,"name, email","EVENTS: Turned into ""name - email""",Contact,Contact,,Author contact details,,,,
+dc:publisher,,,Contact,Contact,,,,,Contact,Contact,Text,ONE,,Recommended,Recommended, -,contact,no,"name, email","EVENTS: Turned into ""name - email""",Contact,Contact,,Author contact details,,,,
 dc:creator,,Should add,Authors,Organizer,Should extend (roles),,Author(s),,Author(s),Organizer [or Instructor(s)],"Person
 Organization",MANY,"Person: Name, URL (ORCID if exists).
 Organization: Name, URL (ROR if exists)",Recommended,Recommended,author,organizer,yes,name [name. url for EVENTS],"EVENTS: Turned into ""name (url)""",Authors,Organizer,,Authors,,,Author(s),Name of entity(ies) authoring the resource.
@@ -21,8 +21,8 @@ dc:contributor,,Should add (with Author),Contributors,Contributors,Should extend
 Organization",MANY,"Person: Name, URL (ORCID if exists).
 Organization: Name, URL (ROR if exists)",Recommended,Recommended,contributor,,yes MATERIALS,name,,Contributors,,,Contributors,,,,
 dc:rights,matches,,Licence,,Should add to Event,,License,,License,,"CreativeWork
-URL",ONE,OSI,Required if exists,,license,,yes MATERIALS,,,Licence,,,Licensing and (re)use details,,Drop-down with common,Licence,"A license document that applies to this content, typically indicated by URL"
-dc:identifier,matches,,DOI,Identifier,Should address for Events,if doi; store as URI,,,DOI,Identifier,"PropertyValue
+URL",ONE,"SPDX license identifiers, including CC and OSI-approved licenses (e.g. CC-BY-4.0, MIT)",Required if exists,,license,,yes MATERIALS,,,Licence,,,Licensing and (re)use details,,Drop-down with common,Licence,"A license document that applies to this content, typically indicated by URL"
+dc:identifier,matches,,DOI,Identifier,Should address for Events,if doi; store as URI,,,Persistent Identifier,Persistent Identifier,"PropertyValue
 Text
 URL",ONE,URL of DOI or equivalent identifier,Required if exists,Required if exists,identifier,,yes MATERIALS,,PROPOSED EVENTS: Thing:identifier,DOI,,,DOI,,,,
 ,matches,,Target audiences,Target audiences,,,Target Group (Audience),,Target Group (Audience),Target Group (Audience),Text,MANY,,Recommended,Recommended,audience,audience,yes,"educationalRole, audienceType or name",,Target audiences,Target audiences,,Target audiences,Target audiences,,Target Group (Audience),Principal users(s) for which the resource was designed.
@@ -41,33 +41,35 @@ dc:language,,Must extend,inLanguage,inLanguage,Must add to Material,,Primary Lan
 Text",MANY,IETF BCP 47,Recommended,Recommended,,,,,"EVENTS: missing inLanguage from serialize
 PROPOSED MATERIALS: inLanguage",,,,Language,Language,,Primary language,Language in which the resource was originally published or made available.
 dc:subject,,Must add,Scientific Topics,Scientific Topics,"Must address (CV, lookup)",,,,Scientific Topic(s) / Field(s) of Research,Scientific Topic(s) / Field(s) of Research,Text,MANY,"Varies by instance, eg EDAM (ELIXIR), PaNET (PaNOSC).",,,about,about,yes,name (or direct - see notes),"Takes the ""name"" property if it is on a ""DefinedTerm"". Takes the value from ""about"" if it is a URI starting with ""http://edamontology.org""",Fields of Research,Fields of Research,Refer to ANZSRC,,Topic(s),"Tags like DDLS, PM",,
-,,,Status,,,,,,,,,,,,,creativeWorkStatus,,yes MATERIALS,,,Status,,,Status,,,,
-,,,Version,,,,,,,,,,,,,version,,yes MATERIALS,,,Version,,,Version,,,,
+,,,Status,,,,,,Status,,,,,,,creativeWorkStatus,,yes MATERIALS,,,Status,,,Status,,,,
+,,,Version,,,,,,Version,,,,,,,version,,yes MATERIALS,,,Version,,,Version,,,,
 ?,,Should add,Content Provider,Content Provider,Must extend (ROR),,,,Content Provider,Content Provider,Organization,ONE,"Organization: Name, URL (ROR if exists)",Recommended,Recommended, -, -,yes,,The content provider is set automatically by TeSS,Content Provider,,,Content Provider,Content Provider,,,
-,contains,,Prerequisites,Prerequisites,,,,,,,,,,,,competencyRequired,coursePrerequisites,yes,"name (or direct) MATERIAL; targetName, targetUrl, name, url EVENT","Multiple values are turned into a markdown bulleted list; Will be turned into a markdown link if ""url"" or ""targetUrl"" are provided",Prerequisites,Prerequisites,,Prerequisites - knowledge,Prerequisites - knowledge,Two properties (knowledge and technical),,
-?,,Could add (with Version),Date published,,Could link with Version,,,,,,,,,,,datePublished,,yes MATERIALS,,,Date published,,,Date published,,,,
-,,,Nodes,Nodes,,,,,,,,,,,,provider,provider,yes,name,"Only if the provider is an ""Organization""",,,,,,,,
-,,,Events,,,,,,,,,,,,, -,,no,,,Events,,,Events,,,,
-,,,Operations,Operations,,,,,,,,,,,, - , - ,no,,,,,,,,,,
+,contains,,Prerequisites,Prerequisites,,,,,Competency Required,Competency Required,"Text
+URL
+DefinedTerm",MANY,,Recommended,Recommended,competencyRequired,coursePrerequisites,yes,"name (or direct) MATERIAL; targetName, targetUrl, name, url EVENT","Multiple values are turned into a markdown bulleted list; Will be turned into a markdown link if ""url"" or ""targetUrl"" are provided",Prerequisites,Prerequisites,,Prerequisites - knowledge,Prerequisites - knowledge,Two properties (knowledge and technical),,
+?,,Could add (with Version),Date published,,Could link with Version,,,,Date Published,,,,,,,datePublished,,yes MATERIALS,,,Date published,,,Date published,,,,
+,,,Nodes,Nodes,,,,,Nodes,Nodes,,MANY,,,,provider,provider,yes,name,"Only if the provider is an ""Organization""",,,,,,,,
+,,,Events,,,,,,Events,,,,,,, -,,no,,,Events,,,Events,,,,
+,,,Operations,Operations,,,,,Operations,Operations,,MANY,,,, - , - ,no,,,,,,,,,,
 ?,,Should add (external tool),External resources,External resources,,,,,External Resources,External Resources,Thing,MANY,"Thing: Name, URL",Recommended,Recommended,mentions,mentions,yes,"name, url","EVENTS: Only available on ""Course""",External resources,,,,Associated resources,,,
 ,matches,,,Timezone,,,,,,Timezone,Text,ONE,IANA,,Recommended,, - ,no,,,,Timezone,,,,,,
-,,,,Duration,,,,,,,,,,,,,duration,no,,,,,,,Duration,,,
+,,,,Duration,,,,,,Duration,,,,,,,duration,no,,,,,,,Duration,,,
 ,,,,Venue,,,,,,Location [Venue],Text ,ONE,(name and optional street address),,Recommended,,location,yes EVENTS,"Direct, or name + streetAddress","Will appear as ""name, streetAddress"" if both are provided",,Venue,,,Venue,,,
 ,matches,,,City,,,,,,Location [City],Text,ONE,,,Recommended,,location,yes EVENTS,addressLocality,"Address fields can be provided as a ""PostalAddress"" under the ""location"", or a ""Place"" which itself has an ""address"" which is a ""PostalAddress""",,City,,,City,,,
-,,,,Region,,,,,,,,,,,,,location,yes EVENTS,addressRegion,https://schema.org/Place,,,,,,,,
+,,,,Region,,,,,,Location [Region],,,,,,,location,yes EVENTS,addressRegion,https://schema.org/Place,,,,,,,,
 ,matches,,,Country,,,,,,Location [Country],Text,ONE,ISO 3166 2-character,,Recommended,,location,yes EVENTS,addressCountry,https://schema.org/PostalAddress,,Country,,,Country,,,
-,,,,Postcode,,,,,,,,,,,,,location,yes EVENTS,postalCode,,,,,,,,,
-,,,,Latitude,,,,,,,,,,,,,location,yes EVENTS,geo -> latitude,"geo is only available under ""Place""",,,,,,,,
-,,,,Longitude,,,,,,,,,,,,,location,yes EVENTS,geo -> longitude,"geo is only available under ""Place""",,,,,,,,
+,,,,Postcode,,,,,,Location [Postcode],,,,,,,location,yes EVENTS,postalCode,,,,,,,,,
+,,,,Latitude,,,,,,Location [Latitude],,,,,,,location,yes EVENTS,geo -> latitude,"geo is only available under ""Place""",,,,,,,,
+,,,,Longitude,,,,,,Location [Longitude],,,,,,,location,yes EVENTS,geo -> longitude,"geo is only available under ""Place""",,,,,,,,
 ,,,,Eligibility,,,,,,,,,,,,, - ,no,,,,,,,,,,
 ,,,,Host institutions,,,,,,Host Institutions,,MANY,,,,,hostInstitution,"yes, but as provider EVENTS",name,,,Host institutions,,,,,,
-,,,,Capacity,,,,,,,,,,,,,maximumAttendeeCapacity,yes EVENTS,,,,Capacity,,,,,,
-,,,,Type,,,,,,Event type [or Course Mode],"Text
+,,,,Capacity,,,,,,Capacity,,,,,,,maximumAttendeeCapacity,yes EVENTS,,,,Capacity,,,,,,
+,,,,Type,,,,,,Course Mode,"Text
 URL",MANY,"Text or URL, see examples here or https://zenodo.org/records/166378#.YrHnEi8iu-o",,Required,,courseMode (or location - see notes),yes EVENTS,,"EVENTS: If the text ""online"" appears in the value, event will be set to ""Online"" in TeSS, otherwise ""Face-to-face"". Hybrid is currently not supported. Will also be set to ""Online"" if ""location"" is using the type ""VirtualLocation""",,Online,"True/False, create 2 events for hybrid.",,Type,3 values,,
 ,,,,Tech requirements,,,,,,,,,,,,, - ,no,,,,,,,,,,
-,,,,Credit/recognition,,,,,,,,,,,,, - ,no,,,,,,,,,,
-,,,,Sponsors,,,,,,,,,,,,,sponsor or funder,yes EVENTS,name,,,,,,,,,
-,"matches, contains",,,Subtitle,,,,,,,,,,,,,alternateName,yes EVENTS,,,,,,,,,,
+,,,,Credit/recognition,,,,,,Credit/Recognition,,,,,,, - ,no,,,,,,,,,,
+,,,,Sponsors,,,,,,Sponsors,,,,,,,sponsor or funder,yes EVENTS,name,,,,,,,,,
+,"matches, contains",,,Subtitle,,,,,,Subtitle,,,,,,,alternateName,yes EVENTS,,,,,,,,,,
 ?,,,Project,Project,"Must add (RAID, name)",,,,Project,Project,Project,MANY,"Organization: Name, URL (RAID PID if exists)",Required if exists,Required if exists,,,,,"PROPOSED:
  ""funding"": {
      ""@type"": ""Grant"",

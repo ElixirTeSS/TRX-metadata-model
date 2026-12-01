@@ -3,7 +3,7 @@ Learning Resource Type,Event type [or Course Mode],Text,ONE,,Required,Required
 Title,Title,Text,ONE,,Required,Required
 URL to Resource,URL to Course,URL,ONE,,Required,Required
 Abstract/Description,Abstract/Description,Text,ONE,,Required,Required
-,,,,,,
+Contact,Contact,Text,ONE,,Recommended,Recommended
 Author(s),Organizer [or Instructor(s)],"Person
 Organization",MANY,"Person: Name, URL (ORCID if exists).
 Organization: Name, URL (ROR if exists)",Recommended,Recommended
@@ -19,8 +19,8 @@ Contributor(s)* [see Author(s)],Contributor(s),"Person
 Organization",MANY,"Person: Name, URL (ORCID if exists).
 Organization: Name, URL (ROR if exists)",Recommended,Recommended
 License,,"CreativeWork
-URL",ONE,OSI,Required if exists,
-DOI,Identifier,"PropertyValue
+URL",ONE,"SPDX license identifiers, including CC and OSI-approved licenses (e.g. CC-BY-4.0, MIT)",Required if exists,
+Persistent Identifier,Persistent Identifier,"PropertyValue
 Text
 URL",ONE,URL of DOI or equivalent identifier,Required if exists,Required if exists
 Target Group (Audience),Target Group (Audience),Text,MANY,,Recommended,Recommended
@@ -35,33 +35,35 @@ Access Cost,Access Cost,Text ,ONE,"Value and currency eg ""50 GBP""",Recommended
 Primary Language,Primary Language,"Language
 Text",MANY,IETF BCP 47,Recommended,Recommended
 Scientific Topic(s) / Field(s) of Research,Scientific Topic(s) / Field(s) of Research,Text,MANY,"Varies by instance, eg EDAM (ELIXIR), PaNET (PaNOSC).",,
-,,,,,,
-,,,,,,
+Status,,,,,,
+Version,,,,,,
 Content Provider,Content Provider,Organization,ONE,"Organization: Name, URL (ROR if exists)",Recommended,Recommended
-,,,,,,
-,,,,,,
-,,,,,,
-,,,,,,
-,,,,,,
+Competency Required,Competency Required,"Text
+URL
+DefinedTerm",MANY,,Recommended,Recommended
+Date Published,,,,,,
+Nodes,Nodes,,MANY,,,
+Events,,,,,,
+Operations,Operations,,MANY,,,
 External Resources,External Resources,Thing,MANY,"Thing: Name, URL",Recommended,Recommended
 ,Timezone,Text,ONE,IANA,,Recommended
-,,,,,,
+,Duration,,,,,
 ,Location [Venue],Text ,ONE,(name and optional street address),,Recommended
 ,Location [City],Text,ONE,,,Recommended
-,,,,,,
+,Location [Region],,,,,
 ,Location [Country],Text,ONE,ISO 3166 2-character,,Recommended
-,,,,,,
-,,,,,,
-,,,,,,
+,Location [Postcode],,,,,
+,Location [Latitude],,,,,
+,Location [Longitude],,,,,
 ,,,,,,
 ,Host Institutions,,MANY,,,
-,,,,,,
-,Event type [or Course Mode],"Text
+,Capacity,,,,,
+,Course Mode,"Text
 URL",MANY,"Text or URL, see examples here or https://zenodo.org/records/166378#.YrHnEi8iu-o",,Required
 ,,,,,,
-,,,,,,
-,,,,,,
-,,,,,,
+,Credit/Recognition,,,,,
+,Sponsors,,,,,
+,Subtitle,,,,,
 Project,Project,Project,MANY,"Organization: Name, URL (RAID PID if exists)",Required if exists,Required if exists
 Funder,Funder,Organization,MANY,"Organization: Name, URL (ROR if exists)",Required if exists,Required if exists
 ,,,,,,
