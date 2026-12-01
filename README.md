@@ -1,14 +1,14 @@
 # Minimum metadata model for Training Registry eXchange (TRX)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21458540.svg)](https://doi.org/10.5281/zenodo.21458540)
 
-Minimum metadata model and all-to-all exchange for the TeSS Platform, suitable for federation with EOSC.
+Minimum metadata model and all-to-all exchange from the TeSS Platform, suitable for federation with EOSC.
 
 ![TRX logo](images/rtx-metadata.svg)
 
-This model is the output from a series of online workshops where we define the metadata model used in the TeSS Platform for exchange with other training registries in any domain. We started with the mapping work from the mTeSS-X focus group then refined the outputs over events in February, March and May 2026. The goal was to reach a consensus of a minimum metadata model for exchange (all-against-all) that is appropriate for the federation of learning materials across EOSC. 
+This model is the output from a series of online workshops where the metadata model in the TeSS Platform was developed for exchange with other training registries in any domain. Mapping work started from the mTeSS-X focus group then the outputs were refined over events in February, March and May 2026. The goal was to reach a consensus of a minimum metadata model for exchange (all-against-all) that is appropriate for the federation of learning materials across EOSC. The result is the minimum metadata model for Training Registry eXchange (TRX), at version 1.0.
 
-> [!NOTE] 
-> See also a [summary of the model attributes](https://doi.org/10.5281/zenodo.23270020) written for the TeSSHub4EOSC project.
+The EOSC Working Group on Training and Competencies subsequently picked up the model to define a minimal, interoperable metadata profile for EOSC training objects, launching training registry exchange (TRX) in collaboration with the OSCARS-funded mTeSS-X project and the Gravity project TeSSHub4EOSC. In this context, several focus group meetings were held in 2026, bringing together training and capacity-building leads from EOSC Nodes, candidate Nodes, and liaisons from the EOSC Academy.
+
 
 
 ## Introduction
@@ -45,14 +45,17 @@ The work continues through [TeSSHub4EOSC](https://eosc.eu/horizon-europe-project
 
 ## Minimum metadata model
 
-An excerpt of the all-to-all mapping is provided with the required and recommended properties for TeSSHub. The following properties are described as one of:
+Particular emphasis is placed on the obligation level of each property, which is one of *mandatory*, *conditional* ('*required if exists*'), *recommended*, or *optional*. The levels are defined by what a validator can check, not by the effort a curator is willing to invest:
 
-- Required
-- Required if exists*
-- Recommended
-- Optional 
+**Mandatory** properties must be present in every record. If a mandatory property is missing from a source record, the record cannot be published; it must be completed first. Mandatory properties are limited to information that is either intrinsic to any training resource (title, description, location/URL, resource type, keywords, course mode for events) or can be obtained without ambiguity.
 
-Most of the optional properties are omitted in the minimum model for clarity. They are described in the all-to-all mapping. *Some properties are only required if they exist; these may be implemented similar to Recommended properties.
+**Conditional** properties (“required if exists”) must always be included when the relevant information is available for the resource, and must otherwise be omitted. This requirement applies to all newly created Training objects; it is not applied retrospectively to legacy objects that have been imported from existing catalogues, where the absence of a value cannot be distinguished from the absence of the underlying fact.
+
+**Recommended** properties should be present; their absence is reported as a warning but does not affect publication. **Optional** properties may be present and are not validated.
+
+This scheme separates two questions that are often conflated: whether a property is *required* (an obligation on the record) and whether a value *exists* (a property of the resource). It allows heterogeneous and legacy records to be federated because the absence of a value is judged differently for newly created and for legacy records. 
+
+An excerpt of the all-to-all mapping is provided with the required and recommended properties for TeSSHub, and two populated examples.
 
 ### Describing the minimum model
 
@@ -70,7 +73,58 @@ Most of the optional properties are omitted in the minimum model for clarity. Th
 |Example 1 (Material) | Populated real example of a Material |
 |Example 2 (Event) | Populated real example of an Event |
 
+### Mandatory properties
 
+| Names (Material / Event) | Schema.org Type (Cardinality) | Values |
+| ----- | ----- | ----- |
+| **Learning Resource Type (*Material*) /  Event Type (*Event*)** | Text (ONE) | {LearningResourceTypes} /  {EventTypes} |
+| **Course Mode (*Event only*)** | Text (ONE) | {CourseModes} |
+| **Title** | Text (ONE) |  |
+| **URL to Resource (*Material*) /  URL to Course (*Event*)** | URL (ONE) |  |
+| **Abstract/Description** | Text (ONE) |  |
+| **Keyword(s)** | Text, URL (MANY) | Free text keywords are delimited \* |
+
+*A vocabulary for keywords {Keywords} is not covered in this document, but will be the subject of next steps.
+
+### Conditional properties
+
+| Names (Material / Event) | Schema.org Type (Cardinality) | Values |
+| ----- | ----- | ----- |
+| **License (*Material only*)** | CreativeWork, URL (ONE) | [SPDX](https://spdx.org/licenses/) license identifiers, including [CC](https://creativecommons.org/cc-licenses/) and [OSI](https://opensource.org/license)\-approved licenses (e.g. CC-BY-4.0, MIT) |
+| **Persistent Identifier** | PropertyValue, Text, URL (ONE) |  PID (e.g. DOI, Handle, ARK) |
+| **Authors (*Material*) /  Organizer(s)/Instructor(s) (*Event*)** | Person, Organization (MANY) | Person: Name, URL (ORCID if exists). Organization: Name, URL (ROR if exists) |
+| **Project** | Project (MANY) | Organization: Name, URL ([RAID](https://www.raid.org/) PID if exists) |
+| **Funder** | Organization (MANY) | Organization: Name, URL (ROR if exists) |
+| **Eligibility (*Event only*)**`†`   | Text (MANY) | {EligibilityTypes} |
+| **Host Institutions (*Event only*)**`†`  | Text (MANY) |  |
+
+`†`**Eligibility** and **Host Institutions** are mandatory in DReSA (Australasia) and are included here as conditional properties to preserve interoperability between European and Australasian catalogues.
+
+
+### Recommended properties
+
+| Names (Material / Event) | Schema.org Type (Cardinality) | Values |
+| ----- | ----- | ----- |
+| **Start Date (*Event only*)** | Date, DateTime (ONE) | [ISO 8601](https://www.w3.org/TR/NOTE-datetime) |
+| **End Date (*Event only*)** | Date, DateTime (ONE) | [ISO 8601](https://www.w3.org/TR/NOTE-datetime) |
+| **Contributor(s)** | Person, Organization (MANY) | Person: Name, URL (ORCID if exists). Organization: Name, URL (ROR if exists) |
+| **Contact** | Text (ONE) |  |
+| **Target Group (Audience)** | Text (MANY) | {TargetGroups} |
+| **Learning Outcome(s)** | Text (MANY) | It is recommended that you utilize terms from the Blooms taxonomy |
+| **Competency Required** | Text, URL, DefinedTerm (MANY) |  |
+| **Expertise Level** | PropertyValue, Text, URL (ONE) | {ExpertiseLevels} |
+| **Access Cost** | Text (ONE) | Value and currency eg "50 GBP" |
+| **Primary Language** | Language, Text (MANY) | [IETF BCP 47](https://datatracker.ietf.org/doc/bcp47/) |
+| **Content Provider** | Organization (ONE) | Organization: Name, URL (ROR if exists) |
+| **External Resources** | Thing (MANY) | Thing: Name, URL |
+| **Timezone (*Event only*)** | Text (ONE) | [IANA](https://www.iana.org/time-zones) |
+| **Location: Venue (*Event only*)** | Text (ONE) | (name and optional street address) |
+| **Location: City (*Event only*)** | Text (ONE) |  |
+| **Location: Country (*Event only*)** | Text (ONE) | ISO 3166 2-character |
+
+
+> [!NOTE] 
+> See also a [summary of the model attributes v1.0.0](https://doi.org/10.5281/zenodo.23270020) written for the TeSSHub4EOSC project.
 
 ## All-to-all mapping
 
