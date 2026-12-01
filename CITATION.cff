@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: TeSSHub metadata model
+title: "Minimum metadata model for Training Registry eXchange (TRX)"
 message: >-
   If you use this software, please cite it using the
   metadata from this file.
@@ -43,10 +43,10 @@ authors:
 identifiers:
   - type: doi
     value: 10.5281/zenodo.21458540
-    description: TeSSHub metadata model
-repository-code: 'https://github.com/ElixirTeSS/TesSHub-metadata-model'
-url: 'https://github.com/ElixirTeSS/TesSHub-metadata-model'
-abstract: All-to-all mapping of the TeSS metadata model and minimum model suitable for exchange of training materials for EOSC
+    description: "Minimum metadata model for Training Registry eXchange (TRX)"
+repository-code: 'https://github.com/ElixirTeSS/TRX-metadata-model'
+url: 'https://github.com/ElixirTeSS/TRX-metadata-model'
+abstract: All-to-all mapping of the metadata model from the TeSS Platform and minimum model suitable for exchange of training materials for EOSC
 keywords:
   - TeSS
   - mTeSS-X
@@ -54,6 +54,7 @@ keywords:
   - TeSSHub4EOSC
   - EOSC
   - minimum metadata model
-license: MIT
-version: 'v1.0.0'
-date-released: '2026-07-20'
+  - TRX
+license: CC0-1.0
+version: 'v1.1.0'
+date-released: '2026-12-01'
