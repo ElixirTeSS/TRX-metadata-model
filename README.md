@@ -1,5 +1,5 @@
 # Minimum metadata model for Training Registry eXchange (TRX)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21458540.svg)](https://doi.org/10.5281/zenodo.21458540)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21176105.svg)](https://doi.org/10.5281/zenodo.21176105)
 
 Minimum metadata model and all-to-all exchange from the TeSS Platform, suitable for federation with EOSC.
 
