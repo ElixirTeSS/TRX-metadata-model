@@ -1,73 +1,87 @@
-Dublin Core,Can filter at TeSS exchange,Filter comment,TeSS Material property,TeSS Event property,Property comment,DC ingestion comment,EOSC Training Property 2024,EOSC comment,Minimum metadata model 2026 Material,Minimum metadata model 2026 Event,MMM 2026 Expected Schemaorg Type,MMM 2026 Cardinality,MMM 2026 Values / CV,MMM 2026 Material Required,MMM 2026 Event Required,Bioschemas property in TrainingMaterial,Bioschemas property in CourseInstance,Bioschemas serialised by TeSS,Bioschemas subproperties,Bioschemas notes,DReSA Material property,DReSA Event property,DReSA comment,SciLifeLab Material property,SciLifeLab Event property,SciLifeLab comment,RDA Learning Resource Minimum 2021,RDA Description
+Dublin Core,Can filter at TeSS exchange,Filter comment,TeSS Material property,TeSS Event property,Property comment,DC ingestion comment,EOSC Training Property 2024,EOSC comment,TRX Material property,TRX Event property,TRX Expected Schemaorg Type,TRX Cardinality,TRX Values / CV,TRX Material Required,TRX Event Required,Bioschemas property in TrainingMaterial,Bioschemas property in CourseInstance,Bioschemas serialised by TeSS,Bioschemas subproperties,Bioschemas notes,DReSA Material property,DReSA Event property,DReSA comment,SciLifeLab Material property,SciLifeLab Event property,SciLifeLab comment,RDA Learning Resource Minimum 2021,RDA Description,TeSS Description,Example 1 (Material),Example 2 (Event)
 dc:type,matches,,Resource type(s),Event Type,,"if include http://purl.org/dc/dcmitype/Event
 then TeSS Event else TeSS Material",Learning Resource Type,,Learning Resource Type,Event type [or Course Mode],Text,ONE,,Required,Required,learningResourceType,type,yes MATERIALS,,"EVENTS: ""Course"" and ""CourseInstance""s will automatically be given the ""Workshops and courses"" type.",Resource type(s),Event Type,"MAT: 24 options. 
-EVE: 6 options",,,,Learning Resource Type,The predominant type or kind that characterizes the learning resource.
-dc:title,matches,,Title,Title,,,Title,,Title,Title,Text,ONE,,Required,Required,name,name,yes,,,Title,Title,,Title,Title,,Title,The human readable name of the resource.
-dc:identifier,"matches, prefix",,URL,URL,,if http(s),URL to Resource,,URL to Resource,URL to Course,URL,ONE,,Required,Required,url,url,yes,,,URL,URL,,URL to OER,URL to OER,,URL to Resource,"URL that resolves to the learning resource or to a ""landing page"" for the resource that contains important contextual information including the direct resolvable link to the resource, if applicable."
-dc:description,"matches, contains",,Description,Description,,convert text,Abstract/Description,,Abstract/Description,Abstract/Description,Text,ONE,,Required,Required,description,description,yes,,,Description,Description,,Description/abstract,Description/abstract,,Abstract / Description,A brief synopsis about or description of the learning resource.
-dc:publisher,,,Contact,Contact,,,,,,,,,,,, -,contact,no,"name, email","EVENTS: Turned into ""name - email""",Contact,Contact,,,,,,
+EVE: 6 options",,,,Learning Resource Type,The predominant type or kind that characterizes the learning resource.,"MATERIAL: The predominant category that describes the kind of learning material, for example, a presentation, video, handout, publication, poster.
+ EVENT: The category of an event based on its purpose, format, and activities.","Lecture, Presentation, Training materials",Workshops and courses
+dc:title,matches,,Title,Title,,,Title,,Title,Title,Text,ONE,,Required,Required,name,name,yes,,,Title,Title,,Title,Title,,Title,The human readable name of the resource.,A concise sentence that clearly indicates the topic of the training material. It should provide context and help learners understand what the material will cover.,"HemaFAIR Lecture 16 - Privacy-Preserving Record Linkage – Use Cases, Approaches, and Implementation Scenarios in Rare Diseases",Causality in biomedicine: going beyond associations
+dc:identifier,"matches, prefix",,URL,URL,,if http(s),URL to Resource,,URL to Resource,URL to Course,URL,ONE,,Required,Required,url,url,yes,,,URL,URL,,URL to OER,URL to OER,,URL to Resource,"URL that resolves to the learning resource or to a ""landing page"" for the resource that contains important contextual information including the direct resolvable link to the resource, if applicable.","MATERIAL: 
+ EVENT: Location where the event and its details are advertised on the internet.",https://youtu.be/pnkFAEwIsRU?si=XUliZ19doDVyY7Ql,https://www.ebi.ac.uk/training/events/causality-in-biomedicine-2026
+dc:description,"matches, contains",,Description,Description,,convert text,Abstract/Description,,Abstract/Description,Abstract/Description,Text,ONE,,Required,Required,description,description,yes,,,Description,Description,,Description/abstract,Description/abstract,,Abstract / Description,A brief synopsis about or description of the learning resource.,"A short, informative summary that outlines the purpose, scope, key topic and of the training material. It should help the learners and instructors understand the content and relevance of the training before engaging with it.",This HELIOS and HemaFAIR webinar provides an introduction to Privacy-Preserving Record Linkage (PPRL) and its application in rare disease and biomedical research. ...,"This course provides an introduction to causal inference and causal representation learning, offering both theoretical foundations and hands-on training. ..."
+dc:publisher,,,Contact,Contact,,,,,Contact,Contact,Text,ONE,,Recommended,Recommended, -,contact,no,"name, email","EVENTS: Turned into ""name - email""",Contact,Contact,,Author contact details,,,,,,,
 dc:creator,,Should add,Authors,Organizer,Should extend (roles),,Author(s),,Author(s),Organizer [or Instructor(s)],"Person
 Organization",MANY,"Person: Name, URL (ORCID if exists).
-Organization: Name, URL (ROR if exists)",Recommended,Recommended,author,organizer,yes,name [name. url for EVENTS],"EVENTS: Turned into ""name (url)""",Authors,Organizer,,Authors,,,Author(s),Name of entity(ies) authoring the resource.
+Organization: Name, URL (ROR if exists)",Recommended,Recommended,author,organizer,yes,name [name. url for EVENTS],"EVENTS: Turned into ""name (url)""",Authors,Organizer,,Authors,,,Author(s),Name of entity(ies) authoring the resource.,"MATERIAL: Individuals who made substantial intellectual or technical contributions to the conception, design, execution of the training material. This field supports freetext name and ORCID.
+ EVENT: Institution/Organisation or the individual coordinating to organise the event.
+ PROPOSED: This field supports freetext name and ROR.","Dieter Hayan 
+ https://orcid.org/0000-0003-1822-9033",European Bioinformatics Institute (EBI)
 dc:subject,matches,,Keywords,Keywords,,,Keyword(s),,Keyword(s),Keyword(s),"DefinedTerm
 Text
-URL",ONE,Free text keywords are delimited by commas.,Required,Required,keywords,keywords,yes,name (or direct),"If it has a single value, will attempt to split on commas",Keywords,Keywords,,Keywords,Keywords,,Keywords,Keywords or tags used to describe the resource.
+URL",ONE,Free text keywords are delimited by commas.,Required,Required,keywords,keywords,yes,name (or direct),"If it has a single value, will attempt to split on commas",Keywords,Keywords,,Keywords,Keywords,,Keywords,Keywords or tags used to describe the resource.,Free text about topics clearly identifying the training material.,"FAIR principles, HemaFAIR, HELIOS, Open Science, Healthcare, Hemoglobinopathies, Rare Diseases, Privacy-Preserving, Record Linkage, Registries",[none]
 dc:date,,,Date created,Start,,earliest date found,,,Date Created,Start Date,"Date
-DateTime",ONE,ISO 8601,,Recommended,dateCreated,startDate,yes,,,Date created,Start,,Date created,,,,
-dc:date,,Could add,Date modified,End,,lastest date found,Version Date,,Date Modified,End Date,"Date
+DateTime",ONE,ISO 8601,,Recommended,dateCreated,startDate,yes,,,Date created,Start,,Date created,,,,,,2026-03-30,2026-10-04
+dc:date,,Could add,Date modified,End,,latest date found,Version Date,,Date Modified,End Date,"Date
 DateTime","Material: ONE
-Event: MANY",ISO 8601,,Recommended,dateModified,endDate,yes,,,Date modified,End,,Date modified,,,Version Date,Version date for the most recently published or broadcast resource.
-dc:contributor,,Should add (with Author),Contributors,Contributors,Should extend (roles),,,,Contributor(s)* [see Author(s)],Contrutor(s),"Person
+Event: MANY",ISO 8601,,Recommended,dateModified,endDate,yes,,,Date modified,End,,Date modified,,,Version Date,Version date for the most recently published or broadcast resource.,,2026-06-09,2026-10-09
+dc:contributor,,Should add (with Author),Contributors,Contributors,Should extend (roles),,,,Contributor(s)* [see Author(s)],Contributor(s),"Person
 Organization",MANY,"Person: Name, URL (ORCID if exists).
-Organization: Name, URL (ROR if exists)",Recommended,Recommended,contributor,,yes MATERIALS,name,,Contributors,,,Contributors,,,,
+Organization: Name, URL (ROR if exists)",Recommended,Recommended,contributor,,yes MATERIALS,name,,Contributors,,,Contributors,,,,,"MATERIAL: Individuals or entities who provided specific assistance, technical input, data, or materials to the work but may not meet the full criteria for authorship. This field supports freetext name and ORCID.
+ PROPOSED: This field supports freetext name, ORCID and ROR.","Petros Kountouris, Sotiroula Chatzimatthaiou
+ https://orcid.org/0000-0003-2681-4355, https://orcid.org/0000-0003-4418-7965",[several people]
 dc:rights,matches,,Licence,,Should add to Event,,License,,License,,"CreativeWork
-URL",ONE,OSI,Required if exists,,license,,yes MATERIALS,,,Licence,,,Licensing and (re)use details,,Drop-down with common,Licence,"A license document that applies to this content, typically indicated by URL"
-dc:identifier,matches,,DOI,Identifier,Should address for Events,if doi; store as URI,,,DOI,Identifier,"PropertyValue
+URL",ONE,"SPDX license identifiers, including CC and OSI-approved licenses (e.g. CC-BY-4.0, MIT)",Required if exists,,license,,yes MATERIALS,,,Licence,,,Licensing and (re)use details,,Drop-down with common,Licence,"A license document that applies to this content, typically indicated by URL","The most appropriate license that specifies the terms under which your training material and dataset can be used, modified, and distributed. Various options of licenses are available to choose from, for example, Creative Commons Attribution 4.0 International.",Creative Commons Attribution 4.0 International,[none]
+dc:identifier,matches,,DOI,Identifier,Should address for Events,if doi; store as URI,,,Persistent Identifier,Persistent Identifier,"PropertyValue
 Text
-URL",ONE,URL of DOI or equivalent identifier,Required if exists,Required if exists,identifier,,yes MATERIALS,,PROPOSED EVENTS: Thing:identifier,DOI,,,DOI,,,,
-,matches,,Target audiences,Target audiences,,,Target Group (Audience),,Target Group (Audience),Target Group (Audience),Text,MANY,,Recommended,Recommended,audience,audience,yes,"educationalRole, audienceType or name",,Target audiences,Target audiences,,Target audiences,Target audiences,,Target Group (Audience),Principal users(s) for which the resource was designed.
-,,,Learning objectives,Learning objectives,,,Learning Outcome(s),,Learning Outcome(s),Learning Outcome(s),Text,MANY,It is recommended that you utilize terms from the Blooms taxonomy,Recommended,Recommended,teaches,teaches,yes,name (or direct),Multiple values are turned into a markdown bulleted list,Learning objectives,Learning objectives,,Learning outcomes,Learning outcomes,,Learning Outcome(s),"Descriptions of what knowledge, skills or abilities a learner should acquire on completion of the resource."
+URL",ONE,URL of DOI or equivalent identifier,Required if exists,Required if exists,identifier,,yes MATERIALS,,PROPOSED EVENTS: Thing:identifier,DOI,,,DOI,,,,,"A unique, persistent alphanumeric string assigned to the training material that provides a permanent link to its location for long-term accessibility and citation tracking.",https://doi.org/10.5281/zenodo.20391927,[none]
+,matches,,Target audiences,Target audiences,,,Target Group (Audience),,Target Group (Audience),Target Group (Audience),Text,MANY,,Recommended,Recommended,audience,audience,yes,"educationalRole, audienceType or name",,Target audiences,Target audiences,,Target audiences,Target audiences,,Target Group (Audience),Principal users(s) for which the resource was designed.,"The intended group of users or learners for whom the training material is designed, such as researchers, students, postdocs, trainers.","Researchers, Data Scientist, Data stewards, Data managers, Students, Clinicians","[PhD student, post-doctoral researcher, or research scientist currently working with clinical healthcare and/or molecular data]"
+,,,Learning objectives,Learning objectives,,,Learning Outcome(s),,Learning Outcome(s),Learning Outcome(s),Text,MANY,It is recommended that you utilize terms from the Blooms taxonomy,Recommended,Recommended,teaches,teaches,yes,name (or direct),Multiple values are turned into a markdown bulleted list,Learning objectives,Learning objectives,,Learning outcomes,Learning outcomes,,Learning Outcome(s),"Descriptions of what knowledge, skills or abilities a learner should acquire on completion of the resource.","Clearly defined, measurable statements describing the specific knowledge, skills a learner should acquire after completing the training course.","-Define Privacy-Preserving Record Linkage (PPRL) and its role in biomedical research.
+ -Compare different methods for privacy-preserving data linkage.
+ -Understand the challenges of linking sensitive health data while maintaining privacy and regulatory compliance.
+ -Identify opportunities for implementing PPRL in rare disease and clinical research settings.
+ -Appreciate the role of secure data integration in enabling collaborative and federated research initiatives.",...
 ,matches,,Competency level,,,,Expertise Level,,Expertise Level,Expertise Level,"DefinedTerm
 Text
 URL",ONE,"Example from ELIXIR: Beginner, Intermediate, Advanced.
 Example from DALIA: Novice, Beginner, Competent, Proficient, Expert.
 Example from DReSA and DIRECT: Awareness, Working, Practitioner, Expert.",Recommended,Recommended,educationalLevel,,yes MATERIALS,name (or direct),"Currently will only accept: ""beginner"", ""intermediate"", ""advanced"".
 PROPOSED EVENTS: ""EducationalEvent: educationalLevel
-(where EducationalEvent extends Event, we support it as well as Event, type is both CourseInstance and EducationalEvent)""",Competency level,,,Expertise (skill) level,,,Expertise (Skill) Level,"Target skill level in the topic being taught; example values include: beginner, intermediate, advanced."
-,,,,,,,Resource URL Type,"It represents the type of the URL of the resource, that is the used scheme (e.g., Web Address URL, DOI, ARK, etc.). ",,,,,,,,,,,,,,,,,,,Resource URL Type,"Designation of the identifier scheme used for the resource URL , e.g., DOI, ARK, Handle."
+(where EducationalEvent extends Event, we support it as well as Event, type is both CourseInstance and EducationalEvent)""",Competency level,,,Expertise (skill) level,,,Expertise (Skill) Level,"Target skill level in the topic being taught; example values include: beginner, intermediate, advanced.","Gradations of expertise or proficiency expected of learners or users, categorised as beginner, intermediate, or advanced.",Beginner,...
+,,,,,,,Resource URL Type,"It represents the type of the URL of the resource, that is the used scheme (e.g., Web Address URL, DOI, ARK, etc.). ",,,,,,,,,,,,,,,,,,,Resource URL Type,"Designation of the identifier scheme used for the resource URL , e.g., DOI, ARK, Handle.",,,
 ?,,Could add,Cost basis,Cost basis,Should add to Event,,Access Cost,,Access Cost,Access Cost,Text ,ONE,"Value and currency eg ""50 GBP""",Recommended,Recommended,,,,,"EVENTS: missing offers from serialize
-PROPOSED: ""offers"": {""@type"": ""Offer"", ""price"": ""50"", ""priceCurrency"": ""GBP""  }",,Cost basis,,,Access cost,,Access Cost,Access cost: Choice stating whether or not there is a fee for use of the resource (CV = Y/N/Maybe with recommendation that further explanation of “Maybe” goes in the Description field for “It depends” or “It changes” explanations).
+PROPOSED: ""offers"": {""@type"": ""Offer"", ""price"": ""50"", ""priceCurrency"": ""GBP""  }",,Cost basis,,,Access cost,,Access Cost,Access cost: Choice stating whether or not there is a fee for use of the resource (CV = Y/N/Maybe with recommendation that further explanation of “Maybe” goes in the Description field for “It depends” or “It changes” explanations).,"EVENT: Select the basis by which costs, if any, are applied. Select from: Free to all; Cost to non-members; Cost incurred by all",[none],[£450.00 (academia) / £975.00 (industry)]
 dc:language,,Must extend,inLanguage,inLanguage,Must add to Material,,Primary Language,,Primary Language,Primary Language,"Language
 Text",MANY,IETF BCP 47,Recommended,Recommended,,,,,"EVENTS: missing inLanguage from serialize
-PROPOSED MATERIALS: inLanguage",,,,Language,Language,,Primary language,Language in which the resource was originally published or made available.
-dc:subject,,Must add,Scientific Topics,Scientific Topics,"Must address (CV, lookup)",,,,Scientific Topic(s) / Field(s) of Research,Scientific Topic(s) / Field(s) of Research,Text,MANY,"Varies by instance, eg EDAM (ELIXIR), PaNET (PaNOSC).",,,about,about,yes,name (or direct - see notes),"Takes the ""name"" property if it is on a ""DefinedTerm"". Takes the value from ""about"" if its a URI starting with ""http://edamontology.org""",Fields of Research,Fields of Research,Refer to ANZSRC,,Topic(s),"Tags like DDLS, PM",,
-,,,Status,,,,,,,,,,,,,creativeWorkStatus,,yes MATERIALS,,,Status,,,Status,,,,
-,,,Version,,,,,,,,,,,,,version,,yes MATERIALS,,,Version,,,Version,,,,
-?,,Should add,Content Provider,Content Provider,Must extend (ROR),,,,Content Provider,Content Provider,Organization,ONE,"Organization: Name, URL (ROR if exists)",Recommended,Recommended, -, -,yes,,The content provider is set automatically by TeSS,Content Provider,,,Content Provider,Content Provider,,,
-,contains,,Prerequisites,Prerequisites,,,,,,,,,,,,competencyRequired,coursePrerequisites,yes,"name (or direct) MATERIAL; targetName, targetUrl, name, url EVENT","Multiple values are turned into a markdown bulleted list; Will be turned into a markdown link if ""url"" or ""targetUrl"" are provided",Prerequisites,Prerequisites,,Prerequisites - knowledge,Prerequisites - knowledge,Two properties (knowledge and technical),,
-?,,Could add (with Version),Date published,,Could link with Version,,,,,,,,,,,datePublished,,yes MATERIALS,,,Date published,,,Date published,,,,
-,,,Nodes,Nodes,,,,,,,,,,,,provider,provider,yes,name,"Only if the provider is an ""Organization""",,,,,,,,
-,,,Events,,,,,,,,,,,,, -,,no,,,Events,,,Events,,,,
-,,,Operations,Operations,,,,,,,,,,,, - , - ,no,,,,,,,,,,
-?,,Should add (external tool),External resources,External resources,,,,,External Resources,External Resources,Thing,MANY,"Thing: Name, URL",Recommended,Recommended,mentions,mentions,yes,"name, url","EVENTS: Only available on ""Course""",External resources,,,,Associatted resources,,,
-,matches,,,Timezone,,,,,,Timezone,Text,ONE,IANA,,Recommended,, - ,no,,,,Timezone,,,,,,
-,,,,Duration,,,,,,,,,,,,,duration,no,,,,,,,Duration,,,
-,,,,Venue,,,,,,Location [Venue],Text ,ONE,(name and optional street address),,Recommended,,location,yes EVENTS,"Direct, or name + streetAddress","Will appear as ""name, streetAddress"" if both are provided",,Venue,,,Venue,,,
-,matches,,,City,,,,,,Location [City],Text,ONE,,,Recommended,,location,yes EVENTS,addressLocality,"Address fields can be provided as a ""PostalAddress"" under the ""location"", or a ""Place"" which itself has an ""address"" which is a ""PostalAddress""",,City,,,City,,,
-,,,,Region,,,,,,,,,,,,,location,yes EVENTS,addressRegion,https://schema.org/Place,,,,,,,,
-,matches,,,Country,,,,,,Location [Country],Text,ONE,ISO 3166 2-character,,Recommended,,location,yes EVENTS,addressCountry,https://schema.org/PostalAddress,,Country,,,Country,,,
-,,,,Postcode,,,,,,,,,,,,,location,yes EVENTS,postalCode,,,,,,,,,
-,,,,Latitude,,,,,,,,,,,,,location,yes EVENTS,geo -> latitude,"geo is only available under ""Place""",,,,,,,,
-,,,,Longitude,,,,,,,,,,,,,location,yes EVENTS,geo -> longitude,"geo is only available under ""Place""",,,,,,,,
-,,,,Eligibility,,,,,,,,,,,,, - ,no,,,,,,,,,,
-,,,,Host institutions,,,,,,Host Institutions,,MANY,,,,,hostInstitution,"yes, but as provider EVENTS",name,,,Host institutions,,,,,,
-,,,,Capacity,,,,,,,,,,,,,maximumAttendeeCapacity,yes EVENTS,,,,Capacity,,,,,,
-,,,,Type,,,,,,Event type [or Course Mode],"Text
-URL",MANY,"Text or URL, see examples here or https://zenodo.org/records/166378#.YrHnEi8iu-o",,Required,,courseMode (or location - see notes),yes EVENTS,,"EVENTS: If the text ""online"" appears in the value, event will be set to ""Online"" in TeSS, otherwise ""Face-to-face"". Hybrid is currently not supported. Will also be set to ""Online"" if ""location"" is using the type ""VirtualLocation""",,Online,"True/False, create 2 events for hybrid.",,Type,3 values,,
-,,,,Tech requirements,,,,,,,,,,,,, - ,no,,,,,,,,,,
-,,,,Credit/recognition,,,,,,,,,,,,, - ,no,,,,,,,,,,
-,,,,Sponsors,,,,,,,,,,,,,sponsor or funder,yes EVENTS,name,,,,,,,,,
-,"matches, contains",,,Subtitle,,,,,,,,,,,,,alternateName,yes EVENTS,,,,,,,,,,
+PROPOSED MATERIALS: inLanguage",,,,Language,Language,,Primary language,Language in which the resource was originally published or made available.,"MATERIAL: 
+ EVENT: The language in which the training/seminar/lecture will be delivered. Select from the list of available options.",[en],[en]
+dc:subject,,Must add,Scientific Topics,Scientific Topics,"Must address (CV, lookup)",,,,Scientific Topic(s) / Field(s) of Research,Scientific Topic(s) / Field(s) of Research,Text,MANY,"Varies by instance, eg EDAM (ELIXIR), PaNET (PaNOSC).",,,about,about,yes,name (or direct - see notes),"Takes the ""name"" property if it is on a ""DefinedTerm"". Takes the value from ""about"" if it is a URI starting with ""http://edamontology.org""",Fields of Research,Fields of Research,Refer to ANZSRC,,Topic(s),"Tags like DDLS, PM",,,"The scientific subject or field that the training material focuses on, for example, bioinformatics, genetics, biodiversity, genomics. In ELIXIR TeSS, this field uses the EDAM ontology. In PaN-Training, this field uses the PaNET ontology.","Data protection, Data mining, Open science, FAIR data, Rare diseases","Public health and epidemiology, Statistics and probability, Genomics, Systems biology"
+,,,Status,,,,,,Status,,,,,,,creativeWorkStatus,,yes MATERIALS,,,Status,,,Status,,,,,,,
+,,,Version,,,,,,Version,,,,,,,version,,yes MATERIALS,,,Version,,,Version,,,,,,,
+?,,Should add,Content Provider,Content Provider,Must extend (ROR),,,,Content Provider,Content Provider,Organization,ONE,"Organization: Name, URL (ROR if exists)",Recommended,Recommended, -, -,yes,,The content provider is set automatically by TeSS,Content Provider,,,Content Provider,Content Provider,,,,"The organisation, institution, or individual responsible for providing, and maintaining the training material.",,European Bioinformatics Institute (EBI)
+,contains,,Prerequisites,Prerequisites,,,,,Competency Required,Competency Required,"Text
+URL
+DefinedTerm",MANY,,Recommended,Recommended,competencyRequired,coursePrerequisites,yes,"name (or direct) MATERIAL; targetName, targetUrl, name, url EVENT","Multiple values are turned into a markdown bulleted list; Will be turned into a markdown link if ""url"" or ""targetUrl"" are provided",Prerequisites,Prerequisites,,Prerequisites - knowledge,Prerequisites - knowledge,Two properties (knowledge and technical),,,,,
+?,,Could add (with Version),Date published,,Could link with Version,,,,Date Published,,,,,,,datePublished,,yes MATERIALS,,,Date published,,,Date published,,,,,,,
+,,,Nodes,Nodes,,,,,Nodes,Nodes,,MANY,,,,provider,provider,yes,name,"Only if the provider is an ""Organization""",,,,,,,,,,,
+,,,Events,,,,,,Events,,,,,,, -,,no,,,Events,,,Events,,,,,,,
+,,,Operations,Operations,,,,,Operations,Operations,,MANY,,,, - , - ,no,,,,,,,,,,,,,
+?,,Should add (external tool),External resources,External resources,,,,,External Resources,External Resources,Thing,MANY,"Thing: Name, URL",Recommended,Recommended,mentions,mentions,yes,"name, url","EVENTS: Only available on ""Course""",External resources,,,,Associated resources,,,,"Include links to tools, policies, standards or databases to associate with this resource. For ELIXIR TeSS, you can search FAIRsharing, the ELIXIR Tools and Data Services Registry, or enter a title and URL.",,
+,matches,,,Timezone,,,,,,Timezone,Text,ONE,IANA,,Recommended,, - ,no,,,,Timezone,,,,,,,EVENT PROPOSED: The timezone [select from list],,
+,,,,Duration,,,,,,Duration,,,,,,,duration,no,,,,,,,Duration,,,,,,
+,,,,Venue,,,,,,Location [Venue],Text ,ONE,(name and optional street address),,Recommended,,location,yes EVENTS,"Direct, or name + streetAddress","Will appear as ""name, streetAddress"" if both are provided",,Venue,,,Venue,,,,EVENT: Physical location of the event if its being conducted Face-to-face.,,
+,matches,,,City,,,,,,Location [City],Text,ONE,,,Recommended,,location,yes EVENTS,addressLocality,"Address fields can be provided as a ""PostalAddress"" under the ""location"", or a ""Place"" which itself has an ""address"" which is a ""PostalAddress""",,City,,,City,,,,EVENT: Physical location of the event if its being conducted Face-to-face.,,
+,,,,Region,,,,,,Location [Region],,,,,,,location,yes EVENTS,addressRegion,https://schema.org/Place,,,,,,,,,,,
+,matches,,,Country,,,,,,Location [Country],Text,ONE,ISO 3166 2-character,,Recommended,,location,yes EVENTS,addressCountry,https://schema.org/PostalAddress,,Country,,,Country,,,,EVENT: Physical location of the event if its being conducted Face-to-face.,,GB
+,,,,Postcode,,,,,,Location [Postcode],,,,,,,location,yes EVENTS,postalCode,,,,,,,,,,,,
+,,,,Latitude,,,,,,Location [Latitude],,,,,,,location,yes EVENTS,geo -> latitude,"geo is only available under ""Place""",,,,,,,,,,,
+,,,,Longitude,,,,,,Location [Longitude],,,,,,,location,yes EVENTS,geo -> longitude,"geo is only available under ""Place""",,,,,,,,,,,
+,,,,Eligibility,,,,,,,,,,,,, - ,no,,,,,,,,,,,,,
+,,,,Host institutions,,,,,,Host Institutions,,MANY,,,,,hostInstitution,"yes, but as provider EVENTS",name,,,Host institutions,,,,,,,,,
+,,,,Capacity,,,,,,Capacity,,,,,,,maximumAttendeeCapacity,yes EVENTS,,,,Capacity,,,,,,,,,
+,,,,Type,,,,,,Course Mode,"Text
+URL",MANY,"Text or URL, see examples here or https://zenodo.org/records/166378#.YrHnEi8iu-o",,Required,,courseMode (or location - see notes),yes EVENTS,,"EVENTS: If the text ""online"" appears in the value, event will be set to ""Online"" in TeSS, otherwise ""Face-to-face"". Hybrid is currently not supported. Will also be set to ""Online"" if ""location"" is using the type ""VirtualLocation""",,Online,"True/False, create 2 events for hybrid.",,Type,3 values,,,"EVENT: Describing the whether the event will be held Face-to-face, Online or both (hybrid).",,Face-to-face
+,,,,Tech requirements,,,,,,,,,,,,, - ,no,,,,,,,,,,,,,
+,,,,Credit/recognition,,,,,,Credit/Recognition,,,,,,, - ,no,,,,,,,,,,,,,
+,,,,Sponsors,,,,,,Sponsors,,,,,,,sponsor or funder,yes EVENTS,name,,,,,,,,,,,,
+,"matches, contains",,,Subtitle,,,,,,Subtitle,,,,,,,alternateName,yes EVENTS,,,,,,,,,,,,,
 ?,,,Project,Project,"Must add (RAID, name)",,,,Project,Project,Project,MANY,"Organization: Name, URL (RAID PID if exists)",Required if exists,Required if exists,,,,,"PROPOSED:
  ""funding"": {
      ""@type"": ""Grant"",
@@ -78,21 +92,20 @@ URL",MANY,"Text or URL, see examples here or https://zenodo.org/records/166378#.
        ""identifier"": <ROR or URL>,
        ""url"": <URL>      
      }
-   }",,,,,,,,
-?,,,Funder,Funder,Must add (Dataverse requires),,,,Funder,Funder,Organization,MANY,"Organization: Name, URL (ROR if exists)",Required if exists,Required if exists,,,,,PROPOSED: See Project,,,,,,,,
-,,,,,,,,,,,,,,,,,,,,,Other types,,,,,,,
-,,,,,,,,,,,,,,,,,,,,,Subsets,,,,,,,
-,,,,,,,,,,,,,,,,,,,,,Syllabus,,,,,,,
-?,,,,Eligibility,Must add to support DReSA,,,,,Eligibility,Text,MANY,At least one of: Open to all; Host institutions; Expression of interest; By invitation,,,,,,,,,Eligibility,"Text, semicolon separated: Open to all; Host institutions; Expression of interest; By invitation",,,,,
-,,,,,,,,,,,,,,,,,,,,,,Tech requirements,,,,,,
-,,,,,,,,,,,,,,,,,author,,,,,,,Author contact details,,,,
-,,,,,,,,,,,,,,,,,,,,,,,,Application deadline,,,,
-,,,,,,,,,,,,,,,,,,,,,,,,SciLifeLab affiliation,,,,
-,,,,,,,,,,,,,,,,,timeRequired,,,,,,,,Structure and duration,,,
-,,,,,,,,,,,,,,,,,,,,,,,,Prerequisites - technical,Prerequisites - technical,Two properties (knowledge and technical),,
-,,,,,,,,,,,,,,,,,,,,,,,,Additional information,,About reuse and delivery,,
-,,,,,,,,,,,,,,,,,,,,,,,,Assessment,,eLearning only,,
-,,,,,,,,,,,,,,,,,,,,,,,,Advancement,,eLearning only,,
-,,,,,,,,,,,,,,,,citation,,,,,,,,Preferred citation,,,,
-,,,,,,,,,,,,,,,,contributor,,,,,,,,Modification contact person,,,,
-,,,,Instructors,,,,,,Instructor(s),Person,MANY,"Person: Name, URL (ORCID if exists).",,Recommended,instructor,,,,PROPOSED: CourseInstance: instructor,,,,,,,,
+   }",,,,,,,,,PROPOSED: Research project under which the event and/or materials were produced. This field supports freetext name and RAID PID.,,
+?,,,Funder,Funder,Must add (Dataverse requires),,,,Funder,Funder,Organization,MANY,"Organization: Name, URL (ROR if exists)",Required if exists,Required if exists,,,,,PROPOSED: See Project,,,,,,,,,PROPOSED: Institution/Organisation or funding bodies that funded that event and/or materials. This field supports freetext name and ROR.,,
+,,,,,,,,,,,,,,,,,,,,,Other types,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,Subsets,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,Syllabus,,,,,,,,,,
+?,,,,Eligibility,Must add to support DReSA,,,,,Eligibility,Text,MANY,At least one of: Open to all; Host institutions; Expression of interest; By invitation,,,,,,,,,Eligibility,"Text, semicolon separated: Open to all; Host institutions; Expression of interest; By invitation",,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,Tech requirements,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,Application deadline,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,SciLifeLab affiliation,,,,,,,
+,,,,,,,,,,,,,,,,,timeRequired,,,,,,,,Structure and duration,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,Prerequisites - technical,Prerequisites - technical,Two properties (knowledge and technical),,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,Additional information,,About reuse and delivery,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,Assessment,,eLearning only,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,Advancement,,eLearning only,,,,,
+,,,,,,,,,,,,,,,,citation,,,,,,,,Preferred citation,,,,,,,
+,,,,,,,,,,,,,,,,contributor,,,,,,,,Modification contact person,,,,,,,
+,,,,Instructors,,,,,,Instructor(s),Person,MANY,"Person: Name, URL (ORCID if exists).",,Recommended,instructor,,,,PROPOSED: CourseInstance: instructor,,,,,,,,,,,
