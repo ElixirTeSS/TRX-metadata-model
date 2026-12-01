@@ -42,7 +42,7 @@ authors:
     orcid: 'https://orcid.org/0000-0003-1219-2137'
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.21458540
+    value: 10.5281/zenodo.21176105
     description: "Minimum metadata model for Training Registry eXchange (TRX)"
 repository-code: 'https://github.com/ElixirTeSS/TRX-metadata-model'
 url: 'https://github.com/ElixirTeSS/TRX-metadata-model'
